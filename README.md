@@ -1,76 +1,44 @@
-# Mini RAG - نظام استرجاع وتوليد معلومات ذكي
+# LLM-RAG
+NEW PROJECT LLM AND RAG
 
-مشروع صغير وبسيط لبناء نظام Retrieval Augmented Generation (RAG) باستخدام نماذج اللغات الكبيرة (LLM).
+**Installation**
 
-## المميزات
-
-- 🔍 استرجاع المستندات بكفاءة باستخدام التضمينات (Embeddings)
-- 🤖 توليد إجابات دقيقة معتمدة على المستندات المسترجعة
-- 📚 دعم معالجة ملفات نصية مختلفة
-- ⚡ سرعة وأداء عالية
-- 🔧 سهولة التكامل والتخصيص
-
-## المتطلبات
-
-- Python 3.8+
-- pip
-
-## التثبيت
+- Create a virtual environment and activate it:
 
 ```bash
-# استنساخ المشروع
-git clone <repository-url>
-cd LLM-RAG
+python3 -m venv venv
+source venv/bin/activate
+```
 
-# إنشاء بيئة افتراضية
-python -m venv venv
-source venv/bin/activate  # Linux/Mac
-# أو
-venv\Scripts\activate  # Windows
+- Install requirements:
 
-# تثبيت المكتبات
+```bash
 pip install -r requirements.txt
 ```
 
-## الاستخدام السريع
+**Environment**
 
-```python
-from mini_rag import MiniRAG
+- Copy the example env file and edit values:
 
-# إنشاء نموذج RAG
-rag = MiniRAG(model_name="your-model")
-
-# إضافة مستندات
-rag.add_documents(["المستند الأول", "المستند الثاني"])
-
-# طرح سؤال
-answer = rag.query("سؤالك هنا")
-print(answer)
+```bash
+cp .env .inv
+# then edit .inv to add real secrets
 ```
 
-## البنية
+- Example variables included (edit `.inv`):
 
 ```
-LLM-RAG/
-├── src/
-│   ├── embeddings.py      # معالج التضمينات
-│   ├── retriever.py       # استرجاع المستندات
-│   └── generator.py       # توليد الإجابات
-├── data/                  # مجلد البيانات
-├── models/                # النماذج المحفوظة
-├── requirements.txt       # المكتبات المطلوبة
-├── README.md
-├── LICENSE
-└── .gitignore
+APP_NAME="mini-rag"
+APP_VERSION="0.1"
+OPENAI_API_KEY="sk-1521xc"
 ```
 
-## المكتبات المستخدمة
+Replace placeholders (especially API keys) before running the project.
 
-- **LangChain** - لربط LLM مع البيانات
-- **Ollama/HuggingFace** - نماذج اللغات
-- **FAISS/Chroma** - قواعد البيانات المتجهة
-- **PyPDF2** - معالجة ملفات PDF
+**Quick start**
 
-## الترخيص
+- With the virtualenv active and `.inv` configured, run your app (example):
 
-هذا المشروع مرخص تحت MIT License - انظر ملف LICENSE للمزيد. 
+```bash
+python main.py
+```
